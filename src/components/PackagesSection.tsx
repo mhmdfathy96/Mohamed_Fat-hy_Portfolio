@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import packages from "@/data/packages.json";
+import Reveal from "@/components/Reveal";
 
 /*
  * Replaces the old "Phase 1 / Phase 2" cards, which named stages of my
@@ -19,17 +20,20 @@ export default function PackagesSection({
   onCtaClick?: () => void;
 }) {
   return (
-    <section className="py-20 max-w-5xl mx-auto px-6" id="packages">
-      <div className="mb-12 max-w-2xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4">
+    <section className="py-24 md:py-32 max-w-5xl mx-auto px-6" id="packages">
+      <Reveal className="mb-12 max-w-2xl">
+        <div className="text-xs font-semibold text-blue-600 uppercase tracking-[0.2em]">
+          How we work
+        </div>
+        <h2 className="text-3xl md:text-4xl font-bold mt-3 mb-4">
           {packages.sectionTitle}
         </h2>
         <p className="text-lg text-slate-600">{packages.sectionIntro}</p>
-      </div>
+      </Reveal>
 
       {/* The small paid first step — the low-commitment door that did not
           exist before. Deliberately given more weight than the rest. */}
-      <div className="p-8 bg-blue-50 border border-blue-200 rounded-2xl mb-6">
+      <Reveal className="block p-8 bg-blue-50 border border-blue-200 rounded-2xl mb-14">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
           <h3 className="text-2xl font-bold">{packages.firstStep.name}</h3>
           <span className="text-sm font-semibold text-blue-800">
@@ -52,12 +56,22 @@ export default function PackagesSection({
           ))}
         </ul>
         <p className="text-sm text-slate-600 italic">{packages.firstStep.note}</p>
-      </div>
+      </Reveal>
 
-      <div className="grid md:grid-cols-3 gap-6 mb-10">
-        {packages.packages.map((pkg) => (
-          <div
+      <Reveal className="mb-6">
+        <h3 className="text-xl md:text-2xl font-bold">
+          Then, the build itself
+        </h3>
+        <p className="text-slate-600 mt-1">
+          Three sizes. Pick the one that matches where the product is.
+        </p>
+      </Reveal>
+
+      <div className="grid md:grid-cols-3 gap-6 mb-14">
+        {packages.packages.map((pkg, index) => (
+          <Reveal
             key={pkg.name}
+            delay={index * 60}
             className="p-6 bg-white border border-gray-200 rounded-2xl hover:border-blue-600 transition-colors flex flex-col"
           >
             <h3 className="text-xl font-bold mb-1">{pkg.name}</h3>
@@ -82,13 +96,13 @@ export default function PackagesSection({
             <p className="text-sm text-slate-500 italic mt-auto pt-2 border-t border-gray-100">
               {pkg.bestFor}
             </p>
-          </div>
+          </Reveal>
         ))}
       </div>
 
       {/* Pricing: explained, not numbered. A single "$5,000" figure was
           scaring off smaller clients while anchoring larger ones low. */}
-      <div className="p-8 bg-gray-50 border border-gray-200 rounded-2xl mb-10">
+      <Reveal className="block p-8 bg-gray-50 border border-gray-200 rounded-2xl mb-10">
         <h3 className="text-xl font-bold mb-3">{packages.pricing.title}</h3>
         <p className="text-slate-700 mb-5 max-w-3xl leading-relaxed">
           {packages.pricing.body}
@@ -101,17 +115,20 @@ export default function PackagesSection({
             </li>
           ))}
         </ul>
-      </div>
+      </Reveal>
 
       {showCta && (
         <div>
           <Link
             href="/services"
             onClick={onCtaClick}
-            className="group inline-flex items-center gap-2 px-6 py-3 bg-blue-700 text-white rounded-md font-semibold hover:bg-blue-800 transition-colors"
+            className="group inline-flex items-center gap-2 px-6 py-3 bg-blue-700 text-white rounded-md font-semibold hover:bg-blue-800 transition-colors press"
           >
             See how working together goes
-            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            <ArrowRight
+              aria-hidden="true"
+              className="w-5 h-5 transition-transform duration-150 ease-[var(--ease-enter)] group-hover:translate-x-1"
+            />
           </Link>
         </div>
       )}

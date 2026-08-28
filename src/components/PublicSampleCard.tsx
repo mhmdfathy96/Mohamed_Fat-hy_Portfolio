@@ -16,7 +16,7 @@ export default function PublicSampleCard({ sample }: { sample: PublicSample }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleClick}
-      className="group flex flex-col h-full border border-gray-100 rounded-lg p-6 hover:border-gray-200 hover:shadow-sm transition-all bg-white"
+      className="group flex flex-col h-full border border-gray-100 rounded-lg p-6 hover:border-gray-200 hover:shadow-sm transition-[border-color,box-shadow] duration-200 ease-[var(--ease-enter)] press bg-white"
     >
       <div className="flex justify-between items-start mb-4">
         <h3 className="text-xl font-bold group-hover:text-blue-600 transition-colors">

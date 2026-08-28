@@ -143,6 +143,12 @@ export interface ContactFormField {
   id: string;
   label: string;
   type: ContactFormFieldType;
+  /**
+   * HTML autofill token (WCAG 1.3.5). Only set on fields that map to a real
+   * one — name, email, organization. Stage/budget/timeline have no token, and
+   * inventing one would make the browser offer the wrong value.
+   */
+  autocomplete?: string;
   required: boolean;
   placeholder?: string;
   options?: string[];

@@ -10,6 +10,7 @@
       "id": "name",
       "label": "Your name",
       "type": "text",
+      "autocomplete": "name",
       "required": true,
       "placeholder": "Jane Doe"
     },
@@ -17,6 +18,7 @@
       "id": "email",
       "label": "Email",
       "type": "email",
+      "autocomplete": "email",
       "required": true,
       "placeholder": "you@company.com"
     },
@@ -24,6 +26,7 @@
       "id": "company",
       "label": "Company (optional)",
       "type": "text",
+      "autocomplete": "organization",
       "required": false,
       "placeholder": ""
     },

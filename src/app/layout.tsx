@@ -80,8 +80,13 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-white text-slate-900 flex flex-col min-h-screen`}
       >
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
         <Navbar />
-        <main className="flex-grow pt-16">{children}</main>
+        <main id="main-content" tabIndex={-1} className="flex-grow pt-16">
+          {children}
+        </main>
         <Footer />
         <SpeedInsights />
         <Analytics />

@@ -58,7 +58,7 @@ export default function ContactPage() {
         <div className="grid sm:grid-cols-3 gap-4">
           <button
             onClick={() => handleScrollTo("book", "Book a call card")}
-            className="text-left flex flex-col items-center gap-2 p-6 bg-white border border-gray-200 rounded-xl hover:border-blue-600 hover:shadow-lg transition-all"
+            className="text-left flex flex-col items-center gap-2 p-6 bg-white border border-gray-200 rounded-xl hover:border-blue-600 hover:shadow-lg transition-[border-color,box-shadow] duration-200 ease-[var(--ease-enter)] press"
           >
             <Calendar className="w-6 h-6 text-blue-700" />
             <span className="font-semibold text-gray-900">
@@ -70,7 +70,7 @@ export default function ContactPage() {
 
           <button
             onClick={() => handleScrollTo("form", "Send a brief card")}
-            className="text-left flex flex-col items-center gap-2 p-6 bg-white border border-gray-200 rounded-xl hover:border-blue-600 hover:shadow-lg transition-all"
+            className="text-left flex flex-col items-center gap-2 p-6 bg-white border border-gray-200 rounded-xl hover:border-blue-600 hover:shadow-lg transition-[border-color,box-shadow] duration-200 ease-[var(--ease-enter)] press"
           >
             <Send className="w-6 h-6 text-blue-700" />
             <span className="font-semibold text-gray-900">
@@ -87,7 +87,7 @@ export default function ContactPage() {
             onClick={() =>
               trackLinkClick("Email card", contactChannels.email, "contact_page_channels")
             }
-            className="flex flex-col items-center gap-2 p-6 bg-white border border-gray-200 rounded-xl hover:border-blue-600 hover:shadow-lg transition-all"
+            className="flex flex-col items-center gap-2 p-6 bg-white border border-gray-200 rounded-xl hover:border-blue-600 hover:shadow-lg transition-[border-color,box-shadow] duration-200 ease-[var(--ease-enter)] press"
           >
             <Mail className="w-6 h-6 text-blue-700" />
             <span className="font-semibold text-gray-900">

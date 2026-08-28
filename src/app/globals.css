@@ -24,6 +24,14 @@
 
   --muted: #475569; /* slate-600 — body copy */
   --border: #e2e8f0; /* slate-200 */
+
+  /*
+   * Motion. Two curves for the whole site, so nothing has to invent its own.
+   * `ease-in` is deliberately absent: it starts slow, so the element lags the
+   * user's action and reads as sluggish.
+   */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1); /* entrances, hover transforms */
+  --ease-move: cubic-bezier(0.25, 1, 0.5, 1); /* slides, size tweens */
 }
 
 @theme inline {
@@ -44,4 +52,117 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+}
+
+/* ---------------------------------------------------------------------------
+ * Skip link
+ *
+ * Without it the first focusable element is the "MF" logo, so a keyboard user
+ * walks the whole nav on every page before reaching content. Hidden by
+ * transform rather than `display:none` so it stays in the tab order.
+ * ------------------------------------------------------------------------ */
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-250%);
+  transition: transform 150ms var(--ease-enter);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+ * Scroll reveal
+ *
+ * Elements render visible by default. The hidden state applies only where
+ * scripting is actually enabled, so with JavaScript off — and for any crawler
+ * that does not run it — the page is fully painted rather than blank.
+ *
+ * `@media (scripting: enabled)` rather than a class set by an inline script:
+ * a script writing to <html> before hydration is exactly the attribute
+ * mismatch React warns about, and this needs no script at all. A browser too
+ * old to know the feature simply never hides anything, which is the correct
+ * way for this to fail.
+ *
+ * `instant` is not a bug: anything already on screen at load snaps in, because
+ * the visitor did not scroll to it. Animating on mount is motion nobody asked
+ * for, and it delays the hero on every single visit.
+ * ------------------------------------------------------------------------ */
+
+@media (scripting: enabled) {
+  [data-reveal="pending"] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+[data-reveal] {
+  transition:
+    opacity 500ms var(--ease-enter),
+    transform 500ms var(--ease-enter);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal="shown"],
+[data-reveal="instant"] {
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal="instant"] {
+  transition: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Press feedback
+ *
+ * Buttons and CTAs answer the finger at 0ms. `touch-action: manipulation`
+ * drops the 300ms double-tap-zoom wait, which is most of why a web button
+ * feels slower than a native one.
+ * ------------------------------------------------------------------------ */
+
+.press {
+  touch-action: manipulation;
+  transition: transform 120ms var(--ease-enter);
+}
+
+.press:active {
+  transform: scale(0.97);
+}
+
+/* ---------------------------------------------------------------------------
+ * Reduced motion
+ *
+ * One global guard rather than a per-component opt-out, so new UI is covered
+ * the day it is written. Reveals resolve to their final state instantly and
+ * the testimonial carousel stops advancing on its own (see the matchMedia
+ * check in TestimonialCarousel).
+ * ------------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }
