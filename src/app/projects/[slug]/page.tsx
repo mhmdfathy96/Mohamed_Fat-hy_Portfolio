@@ -1,5 +1,6 @@
 import ProjectCard from "@/components/ProjectCard";
 import projectsData from "@/data/projects.json";
+import Reveal from "@/components/Reveal";
 import { Project } from "@/types";
 import { Metadata } from "next";
 import Image from "next/image";
@@ -96,7 +97,7 @@ export default async function ProjectPage({
       </Link>
 
       {/* 1. Header */}
-      <header className="mb-10">
+      <Reveal as="section" className="block mb-10">
         <div className="flex flex-wrap items-center gap-2 mb-4">
           <span className="text-xs font-bold text-blue-600 uppercase tracking-wide mr-2">
             {project.type}
@@ -118,7 +119,7 @@ export default async function ProjectPage({
             {project.tagline}
           </p>
         )}
-      </header>
+      </Reveal>
 
       {/* 2. Hero image */}
       {project.heroImage && (
@@ -138,28 +139,28 @@ export default async function ProjectPage({
       <div className="grid gap-12 lg:grid-cols-[1fr_260px]">
         <div className="min-w-0">
           {/* Overview */}
-          <section className="mb-12">
+          <Reveal as="section" className="mb-12">
             <h2 className="text-2xl font-bold mb-4">Overview</h2>
             <p className="text-lg text-gray-600 leading-relaxed">
               {project.fullDescription || project.shortDescription}
             </p>
-          </section>
+          </Reveal>
 
           {/* Responsibilities */}
           {project.responsibilities && project.responsibilities.length > 0 && (
-            <section className="mb-12">
+            <Reveal as="section" className="mb-12">
               <h2 className="text-2xl font-bold mb-4">Responsibilities</h2>
               <ul className="list-disc pl-5 space-y-2 text-gray-600 leading-relaxed">
                 {project.responsibilities.map((item, index) => (
                   <li key={index}>{item}</li>
                 ))}
               </ul>
-            </section>
+            </Reveal>
           )}
 
           {/* Leadership (if applicable) */}
           {project.leadership && project.leadership.length > 0 && (
-            <section className="mb-12">
+            <Reveal as="section" className="mb-12">
               <h2 className="text-2xl font-bold mb-4">
                 Leadership & Ownership
               </h2>
@@ -168,13 +169,13 @@ export default async function ProjectPage({
                   <li key={index}>{item}</li>
                 ))}
               </ul>
-            </section>
+            </Reveal>
           )}
 
           {/* Technical Challenges */}
           {project.technicalChallenges &&
             project.technicalChallenges.length > 0 && (
-              <section className="mb-12">
+              <Reveal as="section" className="mb-12">
                 <h2 className="text-2xl font-bold mb-6">
                   Technical Challenges
                 </h2>
@@ -213,12 +214,12 @@ export default async function ProjectPage({
                     </div>
                   ))}
                 </div>
-              </section>
+              </Reveal>
             )}
 
           {/* Results & Impact */}
           {project.results && project.results.length > 0 && (
-            <section className="mb-12">
+            <Reveal as="section" className="mb-12">
               <h2 className="text-2xl font-bold mb-6">Results & Impact</h2>
               <div className="grid grid-cols-2 gap-4">
                 {project.results.map((result) => (
@@ -235,11 +236,11 @@ export default async function ProjectPage({
                   </div>
                 ))}
               </div>
-            </section>
+            </Reveal>
           )}
 
           {/* Tech Stack */}
-          <section className="mb-12">
+          <Reveal as="section" className="mb-12">
             <h2 className="text-2xl font-bold mb-6">Tech Stack</h2>
             <div className="flex flex-wrap gap-2">
               {project.techStack.map((tech) => (
@@ -251,11 +252,11 @@ export default async function ProjectPage({
                 </span>
               ))}
             </div>
-          </section>
+          </Reveal>
 
           {/* Gallery */}
           {gallery.length > 0 && (
-            <section className="mb-12">
+            <Reveal as="section" className="mb-12">
               <h2 className="text-2xl font-bold mb-6">Gallery</h2>
               <div className={`grid gap-4 ${galleryCols}`}>
                 {gallery.map((image) => (
@@ -270,12 +271,12 @@ export default async function ProjectPage({
                   />
                 ))}
               </div>
-            </section>
+            </Reveal>
           )}
 
           {/* Key Features */}
           {project.features && project.features.length > 0 && (
-            <section className="pt-12 border-t border-gray-100">
+            <Reveal as="section" className="pt-12 border-t border-gray-100">
               <h3 className="text-xl font-bold mb-4 text-gray-900">
                 Key Features
               </h3>
@@ -284,7 +285,7 @@ export default async function ProjectPage({
                   <li key={i}>{feature}</li>
                 ))}
               </ul>
-            </section>
+            </Reveal>
           )}
         </div>
 
@@ -319,7 +320,7 @@ export default async function ProjectPage({
       </div>
 
       {/* More projects */}
-      <section className="mt-16 pt-12 border-t border-gray-100">
+      <Reveal as="section" className="mt-16 pt-12 border-t border-gray-100">
         <div className="flex justify-between items-end mb-8">
           <h2 className="text-2xl font-bold">More Projects</h2>
           <Link
@@ -334,7 +335,7 @@ export default async function ProjectPage({
             <ProjectCard key={p.slug} project={p} />
           ))}
         </div>
-      </section>
+      </Reveal>
     </article>
   );
 }

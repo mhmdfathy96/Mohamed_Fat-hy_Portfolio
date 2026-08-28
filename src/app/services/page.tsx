@@ -96,12 +96,14 @@ export default function Services() {
 
       {/* INTRO */}
       <section className="py-20 max-w-4xl mx-auto px-6 text-center">
-        <h2 className="text-3xl md:text-4xl font-bold mb-6">
-          {servicesData.intro.title}
-        </h2>
-        <p className="text-lg text-gray-600 leading-relaxed">
-          {servicesData.intro.body}
-        </p>
+        <Reveal>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">
+            {servicesData.intro.title}
+          </h2>
+          <p className="text-lg text-gray-600 leading-relaxed">
+            {servicesData.intro.body}
+          </p>
+        </Reveal>
       </section>
 
       {/* OUTCOMES GRID */}
@@ -193,20 +195,22 @@ export default function Services() {
       {/* NOT FOR */}
       <section className="py-20 bg-gray-50 border-y border-gray-200">
         <div className="max-w-3xl mx-auto px-6">
-          <div className="text-center mb-10">
+          <Reveal className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               {servicesData.notFor.title}
             </h2>
-          </div>
+          </Reveal>
           <ul className="space-y-3">
             {servicesData.notFor.items.map((item, index) => (
-              <li
+              <Reveal
+                as="li"
                 key={index}
+                delay={index * 40}
                 className="flex items-start gap-3 p-4 bg-white border border-gray-200 rounded-xl"
               >
                 <XCircle className="w-5 h-5 text-gray-400 mt-0.5 flex-shrink-0" />
                 <span className="text-gray-700">{item}</span>
-              </li>
+              </Reveal>
             ))}
           </ul>
         </div>
@@ -216,13 +220,15 @@ export default function Services() {
           most likely to be quoted back by an AI assistant, so the answers are
           written to be lifted verbatim. */}
       <section className="py-20 max-w-3xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold mb-10">
-          {faqData.title}
-        </h2>
+        <Reveal>
+          <h2 className="text-3xl md:text-4xl font-bold mb-10">
+            {faqData.title}
+          </h2>
+        </Reveal>
         <div className="space-y-4">
-          {faqData.faqs.map((faq) => (
+          {faqData.faqs.map((faq, index) => (
+            <Reveal key={faq.question} delay={Math.min(index, 4) * 40}>
             <details
-              key={faq.question}
               className="group p-5 bg-white border border-gray-200 rounded-xl open:border-blue-300"
             >
               <summary className="font-semibold text-gray-900 cursor-pointer list-none flex items-start justify-between gap-4">
@@ -236,13 +242,14 @@ export default function Services() {
               </summary>
               <p className="mt-3 text-slate-700 leading-relaxed">{faq.answer}</p>
             </details>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* FINAL CTA */}
-      <section className="py-24 bg-blue-50">
-        <div className="max-w-3xl mx-auto px-6 text-center">
+      <section className="py-28 md:py-36 bg-blue-50">
+        <Reveal className="max-w-3xl mx-auto px-6 text-center">
           <h2 className="text-3xl md:text-5xl font-bold mb-6">
             {servicesData.finalCta.headline}
           </h2>
@@ -280,7 +287,7 @@ export default function Services() {
             </Link>{" "}
             directly.
           </p>
-        </div>
+        </Reveal>
       </section>
     </div>
   );
