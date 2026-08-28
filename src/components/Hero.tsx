@@ -53,14 +53,14 @@ export default function Hero() {
         <Link
           href={hero.primaryCta.href}
           onClick={() => trackButtonClick(hero.primaryCta.label, "hero")}
-          className="px-6 py-3 bg-blue-700 text-white rounded-md font-semibold hover:bg-blue-800 transition-colors"
+          className="px-6 py-3 bg-blue-700 text-white rounded-md font-semibold hover:bg-blue-800 transition-colors press"
         >
           {hero.primaryCta.label}
         </Link>
         <Link
           href={hero.secondaryCta.href}
           onClick={() => trackButtonClick(hero.secondaryCta.label, "hero")}
-          className="px-6 py-3 border border-slate-300 text-slate-900 rounded-md font-semibold hover:bg-slate-50 transition-colors"
+          className="px-6 py-3 border border-slate-300 text-slate-900 rounded-md font-semibold hover:bg-slate-50 transition-colors press"
         >
           {hero.secondaryCta.label}
         </Link>

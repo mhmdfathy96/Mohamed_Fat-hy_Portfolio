@@ -10,9 +10,12 @@ export default function TestimonialCard({
 }) {
   return (
     <div
-      className={`flex flex-col h-full bg-white border border-gray-100 rounded-2xl shadow-sm relative overflow-hidden transition-all hover:border-gray-200 ${
+      className={`flex flex-col h-full bg-white border border-gray-100 rounded-2xl shadow-sm relative overflow-hidden transition-colors hover:border-gray-200 ${
+        // The old bottom padding existed to clear dots that floated inside the
+        // slide. They now sit below the carousel viewport, so the quote no
+        // longer has to reserve a strip of empty space under itself.
         isCarouselItem
-          ? "justify-center items-center text-center p-8 md:p-16 pb-16 md:pb-20 border-none shadow-none bg-transparent"
+          ? "justify-center items-center text-center p-6 md:p-10 border-none shadow-none bg-transparent"
           : "p-8"
       }`}
     >
@@ -28,8 +31,13 @@ export default function TestimonialCard({
         className={`flex-grow ${isCarouselItem ? "flex items-center justify-center" : ""}`}
       >
         <p
+          // The long quotes run past 900 characters. Held to a readable
+          // measure they stay quotable instead of becoming a wall — and the
+          // carousel stops having to be as tall as the worst case.
           className={`text-slate-600 mb-6 italic leading-relaxed relative z-10 ${
-            isCarouselItem ? "text-xl md:text-2xl font-light" : ""
+            isCarouselItem
+              ? "text-lg md:text-2xl font-light max-w-3xl mx-auto"
+              : ""
           }`}
         >
           &quot;{testimonial.text}&quot;

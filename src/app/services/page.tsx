@@ -23,6 +23,7 @@ import {
 import servicesData from "@/data/services.json";
 import faqData from "@/data/faq.json";
 import PackagesSection from "@/components/PackagesSection";
+import Reveal from "@/components/Reveal";
 import { trackPageView, trackLinkClick } from "@/lib/analytics";
 
 const ICON_MAP: Record<string, LucideIcon> = {
@@ -71,7 +72,7 @@ export default function Services() {
                   "services_hero_primary",
                 )
               }
-              className="group px-8 py-4 bg-blue-700 text-white rounded-lg font-semibold text-lg hover:bg-blue-800 transition-colors flex items-center gap-2"
+              className="group px-8 py-4 bg-blue-700 text-white rounded-lg font-semibold text-lg hover:bg-blue-800 transition-colors press flex items-center gap-2"
             >
               {servicesData.hero.primaryCta.label}
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -85,7 +86,7 @@ export default function Services() {
                   "services_hero_secondary",
                 )
               }
-              className="px-8 py-4 bg-white text-gray-900 border-2 border-gray-200 rounded-lg font-semibold text-lg hover:border-blue-700 hover:shadow-lg transition-all duration-300"
+              className="px-8 py-4 bg-white text-gray-900 border-2 border-gray-200 rounded-lg font-semibold text-lg hover:border-blue-700 hover:shadow-lg transition-[border-color,box-shadow] duration-200 ease-[var(--ease-enter)] press"
             >
               {servicesData.hero.secondaryCta.label}
             </Link>
@@ -110,9 +111,10 @@ export default function Services() {
             {servicesData.outcomes.map((outcome, index) => {
               const Icon = ICON_MAP[outcome.icon] || Rocket;
               return (
-                <div
+                <Reveal
                   key={index}
-                  className="relative p-6 bg-white border-2 border-gray-200 rounded-2xl hover:border-blue-600 hover:shadow-xl transition-all duration-300 flex flex-col"
+                  delay={(index % 3) * 60}
+                  className="relative p-6 bg-white border-2 border-gray-200 rounded-2xl hover:border-blue-600 hover:shadow-xl transition-[border-color,box-shadow] duration-200 ease-[var(--ease-enter)] flex flex-col"
                 >
                   <div className="inline-flex p-3 bg-blue-700 rounded-lg w-fit mb-4">
                     <Icon className="w-6 h-6 text-white" />
@@ -142,11 +144,15 @@ export default function Services() {
                         `services_outcome_${index}`,
                       )
                     }
-                    className="inline-flex items-center gap-1 text-blue-700 font-semibold hover:gap-2 transition-all"
+                    className="group/cta inline-flex items-center gap-1 text-blue-700 font-semibold transition-colors hover:text-blue-800 press"
                   >
-                    {outcome.cta.label} <ArrowRight className="w-4 h-4" />
+                    {outcome.cta.label}
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="w-4 h-4 transition-transform duration-150 ease-[var(--ease-enter)] group-hover/cta:translate-x-1"
+                    />
                   </Link>
-                </div>
+                </Reveal>
               );
             })}
           </div>
@@ -166,7 +172,7 @@ export default function Services() {
         <div className="relative">
           <div className="grid md:grid-cols-5 gap-4">
             {servicesData.process.steps.map((step, index) => (
-              <div key={index} className="relative">
+              <Reveal key={index} delay={index * 50} className="relative">
                 <div className="p-5 bg-white border border-gray-200 rounded-xl h-full">
                   <div className="flex items-center justify-center w-8 h-8 bg-blue-700 text-white rounded-full font-bold text-sm mb-3">
                     {index + 1}
@@ -178,7 +184,7 @@ export default function Services() {
                     {step.description}
                   </p>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -252,7 +258,7 @@ export default function Services() {
                 "services_final_cta",
               )
             }
-            className="group inline-flex items-center gap-2 px-8 py-4 bg-blue-700 text-white rounded-lg font-semibold text-lg hover:bg-blue-800 transition-colors"
+            className="group inline-flex items-center gap-2 px-8 py-4 bg-blue-700 text-white rounded-lg font-semibold text-lg hover:bg-blue-800 transition-colors press"
           >
             {servicesData.finalCta.primaryCta.label}
             <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />

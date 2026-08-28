@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import contactForm from "@/data/contact_form.json";
 import { ContactFormConfig, ContactFormField } from "@/types";
@@ -15,6 +15,18 @@ export default function ContactForm({ location }: { location: string }) {
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries(config.fields.map((f) => [f.id, ""])),
   );
+
+  /*
+    On success the form is replaced by the confirmation panel. Without moving
+    focus, a keyboard or screen-reader user is left on a submit button that no
+    longer exists and hears nothing at all — the submission looks like it did
+    nothing. The panel is also a live region, so the confirmation is announced
+    whether or not focus lands.
+  */
+  const successRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === "success") successRef.current?.focus();
+  }, [status]);
 
   const handleChange = (id: string, value: string) => {
     setValues((prev) => ({ ...prev, [id]: value }));
@@ -67,7 +79,13 @@ export default function ContactForm({ location }: { location: string }) {
 
   if (status === "success") {
     return (
-      <div className="p-8 bg-white border-2 border-green-500 rounded-2xl text-center">
+      <div
+        ref={successRef}
+        tabIndex={-1}
+        role="status"
+        aria-live="polite"
+        className="p-8 bg-white border-2 border-green-500 rounded-2xl text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+      >
         <h3 className="text-2xl font-bold mb-2 text-gray-900">
           Got it.
         </h3>
@@ -106,6 +124,7 @@ export default function ContactForm({ location }: { location: string }) {
                 id={field.id}
                 name={field.id}
                 required={field.required}
+                autoComplete={field.autocomplete}
                 placeholder={field.placeholder}
                 value={values[field.id]}
                 onChange={(e) => handleChange(field.id, e.target.value)}
@@ -134,6 +153,7 @@ export default function ContactForm({ location }: { location: string }) {
                 name={field.id}
                 type={field.type}
                 required={field.required}
+                autoComplete={field.autocomplete}
                 placeholder={field.placeholder}
                 value={values[field.id]}
                 onChange={(e) => handleChange(field.id, e.target.value)}
@@ -147,14 +167,15 @@ export default function ContactForm({ location }: { location: string }) {
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="mt-8 w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-700 text-white rounded-lg font-semibold text-lg hover:bg-blue-800 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+        className="mt-8 w-full inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-700 text-white rounded-lg font-semibold text-lg hover:bg-blue-800 transition-colors press disabled:opacity-60 disabled:cursor-not-allowed disabled:active:scale-100"
       >
         <Send className="w-5 h-5" />
         {status === "submitting" ? "Sending…" : config.submitLabel}
       </button>
 
+      {/* role="alert" so a failed submit is announced, not just painted. */}
       {status === "error" && (
-        <p className="mt-4 text-center text-sm text-red-600">
+        <p role="alert" className="mt-4 text-center text-sm text-red-600">
           {config.errorMessage}
         </p>
       )}

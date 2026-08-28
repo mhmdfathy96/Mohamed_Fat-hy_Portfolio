@@ -1,4 +1,5 @@
 import ProjectsExplorer from "@/components/ProjectsExplorer";
+import Reveal from "@/components/Reveal";
 import projectsData from "@/data/projects.json";
 import { Project } from "@/types";
 import { Metadata } from "next";
@@ -25,7 +26,7 @@ export default function ProjectsPage() {
         className="absolute inset-x-0 top-0 h-[28rem] -z-10 bg-[radial-gradient(circle,rgba(0,0,0,0.08)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
       />
       <div className="max-w-5xl mx-auto px-6">
-        <div className="mb-12">
+        <Reveal className="mb-12">
           <div className="text-xs font-semibold text-blue-600 mb-3 uppercase tracking-[0.2em]">
             Case Studies
           </div>
@@ -49,7 +50,7 @@ export default function ProjectsPage() {
               </div>
             ))}
           </div>
-        </div>
+        </Reveal>
 
         <ProjectsExplorer projects={allProjects} />
       </div>

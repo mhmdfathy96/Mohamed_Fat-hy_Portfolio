@@ -74,8 +74,8 @@ export default function Navbar() {
             aria-current={isActive("/contact") ? "page" : undefined}
             className={
               isActive("/contact")
-                ? "px-4 py-2 bg-blue-800 text-white rounded-md font-semibold"
-                : "px-4 py-2 bg-blue-700 text-white rounded-md font-semibold hover:bg-blue-800 transition-colors"
+                ? "px-4 py-2 bg-blue-800 text-white rounded-md font-semibold press"
+                : "px-4 py-2 bg-blue-700 text-white rounded-md font-semibold hover:bg-blue-800 transition-colors press"
             }
           >
             Talk to me
@@ -88,7 +88,7 @@ export default function Navbar() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen(!open)}
-          className="md:hidden inline-flex items-center justify-center p-2 -mr-2 rounded-md text-gray-700 hover:bg-gray-100"
+          className="md:hidden inline-flex h-11 w-11 -mr-2 items-center justify-center rounded-md text-gray-700 hover:bg-gray-100 transition-colors press"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -125,8 +125,8 @@ export default function Navbar() {
             aria-current={isActive("/contact") ? "page" : undefined}
             className={
               isActive("/contact")
-                ? "mt-3 px-4 py-3 bg-blue-800 text-white rounded-md font-semibold text-center"
-                : "mt-3 px-4 py-3 bg-blue-700 text-white rounded-md font-semibold text-center"
+                ? "mt-3 px-4 py-3 bg-blue-800 text-white rounded-md font-semibold text-center press"
+                : "mt-3 px-4 py-3 bg-blue-700 text-white rounded-md font-semibold text-center press"
             }
           >
             Talk to me

@@ -25,9 +25,15 @@ export default function Footer() {
           <Link
             href="/contact#book"
             onClick={handleCTAClick}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 hover:gap-2 transition-all"
+            className="group inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:text-blue-800 transition-colors press"
           >
-            Book a free strategy session →
+            Book a free strategy session
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-150 ease-[var(--ease-enter)] group-hover:translate-x-1"
+            >
+              →
+            </span>
           </Link>
         </div>
       </div>

@@ -8,7 +8,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group block overflow-hidden rounded-2xl border border-gray-200 bg-white hover:border-gray-300 hover:shadow-lg transition-all"
+      className="group block overflow-hidden rounded-2xl border border-gray-200 bg-white hover:border-gray-300 hover:shadow-lg transition-[border-color,box-shadow] duration-200 ease-[var(--ease-enter)] press"
     >
       {project.coverImage && (
         <div className="relative aspect-[2/1] overflow-hidden">
