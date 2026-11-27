@@ -33,6 +33,24 @@ export async function generateMetadata({
     title: project.seo?.title || project.name,
     description: project.seo?.description || project.shortDescription,
     alternates: { canonical: `/projects/${project.slug}` },
+    /* Own share card per case study. Without it the page inherits the home
+       card and title, so a LinkedIn link to Agentech Assistant previewed as
+       the home page. The JPGs in public/og/ are the cover images converted
+       (LinkedIn and WhatsApp do not reliably read WebP). */
+    openGraph: {
+      type: "article",
+      title: project.seo?.title || project.name,
+      description: project.seo?.description || project.shortDescription,
+      url: `/projects/${project.slug}`,
+      images: project.coverImage
+        ? [project.coverImage.replace(/^\/projects\//, "/og/").replace(/\.webp$/, ".jpg")]
+        : undefined,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.seo?.title || project.name,
+      description: project.seo?.description || project.shortDescription,
+    },
   };
 }
 
