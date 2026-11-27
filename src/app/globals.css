@@ -32,6 +32,9 @@
    */
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1); /* entrances, hover transforms */
   --ease-move: cubic-bezier(0.25, 1, 0.5, 1); /* slides, size tweens */
+  /* Ported from the NovaMind site's motion. */
+  --ease-entrance: cubic-bezier(0.16, 1, 0.3, 1); /* the one-off load entrance */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* numbers landing: slight overshoot */
 }
 
 @theme inline {
@@ -125,6 +128,94 @@ body {
   transition: none;
 }
 
+/*
+ * Cascade: the box stays put and its `data-reveal-item` children enter one by
+ * one off the same trigger. `--item` is the child's index; the ladder is
+ * capped so a long list never makes the last item wait.
+ */
+@media (scripting: enabled) {
+  [data-reveal-mode="cascade"][data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  [data-reveal="pending"] [data-reveal-item] {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+[data-reveal-item] {
+  transition:
+    opacity 400ms var(--ease-enter),
+    translate 400ms var(--ease-enter);
+  transition-delay: calc(
+    var(--reveal-delay, 0ms) + min(var(--item, 0), 8) * 40ms
+  );
+}
+
+[data-reveal="instant"] [data-reveal-item] {
+  transition: none;
+}
+
+/* ---------------------------------------------------------------------------
+ * Load entrance (ported from the NovaMind hero)
+ *
+ * CSS-only: `@starting-style` gives each element a starting point for its very
+ * first paint, so it fades and lifts in with no script and no hidden state to
+ * get stuck in. A browser without `@starting-style`, a crawler, or a
+ * screenshot simply gets the finished page. Used only on a page's own opening
+ * block — everything below the fold uses Reveal instead.
+ *
+ * Standalone `translate`/`scale`, not `transform`, so it never fights the
+ * `.press` transform on the buttons inside.
+ * ------------------------------------------------------------------------ */
+
+.enter {
+  transition:
+    opacity 650ms var(--ease-entrance),
+    translate 650ms var(--ease-entrance);
+  transition-delay: var(--enter-delay, 0ms);
+}
+
+@starting-style {
+  .enter {
+    opacity: 0;
+    translate: 0 32px;
+  }
+}
+
+/* The portrait settles from slightly small, slower, like the backdrop it
+ * replaces on the NovaMind hero. */
+.enter-scale {
+  transition:
+    opacity 1100ms var(--ease-entrance),
+    scale 1100ms var(--ease-entrance);
+  transition-delay: var(--enter-delay, 0ms);
+}
+
+@starting-style {
+  .enter-scale {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+/* Figures pop in with a small overshoot rather than sliding. */
+.enter-pop {
+  transition:
+    opacity 500ms var(--ease-spring),
+    scale 500ms var(--ease-spring);
+  transition-delay: var(--enter-delay, 0ms);
+}
+
+@starting-style {
+  .enter-pop {
+    opacity: 0;
+    scale: 0.75;
+  }
+}
+
 /* ---------------------------------------------------------------------------
  * Press feedback
  *
@@ -161,8 +252,15 @@ body {
     scroll-behavior: auto !important;
   }
 
-  [data-reveal] {
+  [data-reveal],
+  [data-reveal-item],
+  .enter,
+  .enter-scale,
+  .enter-pop {
     opacity: 1 !important;
     transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    transition: none !important;
   }
 }

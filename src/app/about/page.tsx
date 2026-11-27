@@ -79,7 +79,7 @@ export default function About() {
         <Reveal className="mb-10">
           <h2 className="text-3xl font-bold">Career Journey</h2>
           <p className="text-gray-500 mt-2">
-            5+ years of building across mobile, backend, and full-stack — from freelance roots to production systems at scale.
+            5+ years building mobile apps, backends and AI systems — from freelance roots to co-founding an AI company.
           </p>
         </Reveal>
         <CareerTimeline entries={careerEntries} />
@@ -93,14 +93,16 @@ export default function About() {
           </Reveal>
           <div className="space-y-10">
             {skillsCategories.map((category: SkillCategory, index: number) => (
-              <Reveal key={index} delay={Math.min(index, 4) * 50}>
-                <h3 className="font-semibold text-lg mb-4 text-gray-900 border-b border-gray-200 pb-2 inline-block">
+              <Reveal key={index} cascade>
+                <h3 data-reveal-item className="font-semibold text-lg mb-4 text-gray-900 border-b border-gray-200 pb-2 inline-block">
                   {category.name}
                 </h3>
                 <div className="flex flex-wrap gap-3">
-                  {category.skills.map((skill: string) => (
+                  {category.skills.map((skill: string, skillIndex: number) => (
                     <span
                       key={skill}
+                      data-reveal-item
+                      style={{ "--item": skillIndex + 1 } as React.CSSProperties}
                       className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm font-medium text-gray-700 shadow-sm"
                     >
                       {skill}

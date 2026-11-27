@@ -120,7 +120,7 @@ export default function ContactPage() {
         )}
 
         <p className="text-center text-sm text-gray-500 mt-2">
-          Need a team rather than a contractor? I also build through my agency,{" "}
+          Need a team rather than one person? I also build through my company,{" "}
           <a
             href={profile.agency}
             target="_blank"

@@ -24,7 +24,13 @@ import { trackButtonClick } from "@/lib/analytics";
   `display: none`, so it is out of the accessibility tree and the name is not
   announced twice. Same URL, so it is one network request either way.
 */
-function Portrait({ className }: { className: string }) {
+function Portrait({
+  className,
+  style,
+}: {
+  className: string;
+  style?: React.CSSProperties;
+}) {
   return (
     <Image
       src="/assets/headshot-352.webp"
@@ -32,10 +38,21 @@ function Portrait({ className }: { className: string }) {
       width={352}
       height={352}
       priority
+      style={style}
       className={`object-cover ${className}`}
     />
   );
 }
+
+/*
+  Load entrance, ported from the NovaMind hero: each block fades and lifts in
+  from its own first paint (`.enter`, CSS @starting-style, see globals.css),
+  in reading order. The proof figures pop rather than slide, since they read
+  as numbers landing. Whole ladder finishes in under a second, and the hero is
+  the only thing on the page that animates without a scroll.
+*/
+const delay = (ms: number) =>
+  ({ "--enter-delay": `${ms}ms` }) as React.CSSProperties;
 
 export default function Hero() {
   const { hero } = profile;
@@ -51,29 +68,39 @@ export default function Hero() {
             Average engagement is 42s: everything that matters has to survive
             inside this block.
           */}
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-slate-900">
+          <h1 className="enter text-4xl md:text-6xl font-bold tracking-tight mb-4 text-slate-900">
             {hero.headline}
           </h1>
 
-          <div className="flex items-center gap-4 mb-8">
+          <div className="enter flex items-center gap-4 mb-8" style={delay(90)}>
             <Portrait className="md:hidden w-14 h-14 rounded-full shrink-0 ring-1 ring-slate-200" />
             <p className="text-lg md:text-xl text-slate-600 font-medium">
               {hero.byline}
             </p>
           </div>
 
-          <p className="text-lg md:text-xl text-slate-700 max-w-3xl mb-6 leading-relaxed">
+          <p
+            className="enter text-lg md:text-xl text-slate-700 max-w-3xl mb-6 leading-relaxed"
+            style={delay(180)}
+          >
             {hero.body}
           </p>
 
           {/* Layer 2: names the jargon and defuses it in the same breath. */}
-          <p className="text-base text-slate-500 max-w-3xl mb-8 leading-relaxed">
+          <p
+            className="enter text-base text-slate-500 max-w-3xl mb-8 leading-relaxed"
+            style={delay(240)}
+          >
             {hero.gloss}
           </p>
 
           <ul className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-6 text-base md:text-lg text-slate-700">
             {hero.proof.map((item, index) => (
-              <li key={item} className="flex items-center gap-3">
+              <li
+                key={item}
+                className="enter-pop flex items-center gap-3"
+                style={delay(320 + index * 90)}
+              >
                 {index > 0 && (
                   <span aria-hidden="true" className="text-slate-300">
                     ·
@@ -86,9 +113,9 @@ export default function Hero() {
 
           {/* Layer 3 in the visible page: carries the stack for anyone vetting
               the engineering, without asking the buyer to understand any of it. */}
-          <p className="text-sm text-slate-500 mb-10 font-mono">{hero.tech}</p>
+          <p className="enter text-sm text-slate-500 mb-10 font-mono" style={delay(560)}>{hero.tech}</p>
 
-          <div className="flex flex-wrap gap-3 sm:gap-4">
+          <div className="enter flex flex-wrap gap-3 sm:gap-4" style={delay(620)}>
             <Link
               href={hero.primaryCta.href}
               onClick={() => trackButtonClick(hero.primaryCta.label, "hero")}
@@ -106,7 +133,9 @@ export default function Hero() {
           </div>
         </div>
 
-        <Portrait className="hidden md:block w-44 h-44 rounded-2xl shrink-0 ring-1 ring-slate-200 shadow-sm" />
+        <Portrait
+          style={delay(150)}
+          className="enter-scale hidden md:block w-44 h-44 rounded-2xl shrink-0 ring-1 ring-slate-200 shadow-sm" />
       </div>
     </section>
   );

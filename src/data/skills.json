@@ -1,6 +1,16 @@
 {
   "categories": [
     {
+      "name": "AI Engineering",
+      "skills": [
+        "Spring AI",
+        "RAG (retrieval-augmented generation)",
+        "Tool-calling AI agents",
+        "Qdrant vector database",
+        "Embeddings & semantic search"
+      ]
+    },
+    {
       "name": "Programming Languages",
       "skills": [
         "Dart",
@@ -15,10 +25,11 @@
       "name": "Cross-Stack Backend Development",
       "skills": [
         "Spring Boot (Core, Security, Data JPA)",
-        "Spring AI (Generative AI Integration)",
+        "PostgreSQL",
         "ASP.NET Core & Entity Framework",
         "Cloud Functions & Cloud Run (JS)",
-        "RESTful API Design & Microservices"
+        "RESTful API Design & Microservices",
+        "Next.js / React (web)"
       ]
     },
     {

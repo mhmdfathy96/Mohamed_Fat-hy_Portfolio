@@ -32,6 +32,7 @@ export async function generateMetadata({
   return {
     title: project.seo?.title || project.name,
     description: project.seo?.description || project.shortDescription,
+    alternates: { canonical: `/projects/${project.slug}` },
   };
 }
 
@@ -43,6 +44,7 @@ const linkLabels: Record<string, string> = {
   website: "Website",
   dashboard: "Live Dashboard",
   swagger: "API Docs",
+  agentech: "Built by Agentech",
 };
 
 function Fact({ label, value }: { label: string; value?: string }) {
