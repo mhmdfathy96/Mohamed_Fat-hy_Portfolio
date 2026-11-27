@@ -2,6 +2,7 @@ export interface Profile {
   name: string;
   title: string;
   subtitle: string;
+  jobTitle: string;
   summary: string;
   about: string[];
   email: string;
@@ -20,6 +21,8 @@ export interface ProjectLinks {
   website?: string;
   dashboard?: string;
   swagger?: string;
+  /** Built through Agentech: links to agentech.tech. */
+  agentech?: string;
 }
 
 export interface ProjectSEO {

@@ -51,6 +51,7 @@ const knowsAbout = [
   "Generative AI integration",
   "AI chatbot development",
   "AI agent development",
+  "Tool-calling AI agents",
   "Large language model integration",
   "Retrieval-augmented generation (RAG)",
   "Spring AI",
@@ -126,12 +127,15 @@ export function personSchema() {
      */
     image: `${SITE}/assets/headshot.jpg`,
     email: `mailto:${profile.email}`,
-    jobTitle: profile.title,
+    jobTitle: profile.jobTitle,
     description: profile.summary,
     knowsAbout,
     knowsLanguage: ["en", "ar"],
     sameAs: [profile.github, profile.linkedin, profile.upwork, profile.agency],
-    worksFor: { "@id": `${SITE}/#service` },
+    worksFor: [
+      { "@id": `${SITE}/#service` },
+      { "@type": "Organization", name: "Agentech", url: profile.agency },
+    ],
   };
 }
 

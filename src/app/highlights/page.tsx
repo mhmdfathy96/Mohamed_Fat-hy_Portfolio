@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "Technical Highlights",
   description:
     "Key technical challenges I've encountered and the solutions I implemented across mobile and backend systems.",
+  alternates: { canonical: "/highlights" },
 };
 
 export default function HighlightsPage() {

@@ -45,8 +45,8 @@
     {
       "icon": "Sparkles",
       "title": "Adding AI to what you already have",
-      "alsoCalled": "GenAI features, LLM integration, RAG, chatbot",
-      "description": "A real AI feature inside your product — answering questions from your own documents, summarising, sorting, or chatting with customers. Built with controls on what it costs, how fast it answers, and how often it is right.",
+      "alsoCalled": "GenAI features, LLM integration, RAG, chatbot, AI agent, tool calling",
+      "description": "A real AI feature inside your product — answering questions from your own documents, summarising, sorting, or chatting with customers. It can also do things, not only talk: find the right product, send its photo, take the order, and pass the chat to a person when it should. Built with controls on what it costs, how fast it answers, and how often it is right.",
       "bestFor": "You want AI that actually works in your product, not a demo that impresses once.",
       "cta": { "label": "Tell me about it", "href": "/contact#form" }
     },

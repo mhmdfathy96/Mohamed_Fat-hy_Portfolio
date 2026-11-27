@@ -1,6 +1,8 @@
 {
   "name": "Mohamed Fat-hy",
   "title": "Senior Software Engineer",
+  "_jobTitle": "Recruiter-facing title, added 26 November 2026 to match LinkedIn and the CV. Used ONLY in the Person JSON-LD jobTitle. title/subtitle above stay for the client-facing OG card and home page (docs/05: the home page speaks to clients in plain words).",
+  "jobTitle": "Forward Deployed AI Engineer",
   "subtitle": "SaaS MVP Builder",
   "siteUrl": "https://fat-hy.com",
 
@@ -46,14 +48,14 @@
     "Mobile + backend + AI under one lead",
     "Milestone-based · Code & IP yours from day 1"
   ],
-  "professionalSummary": "Software Engineer with over 5 years of experience building scalable, high-performance applications. I am a versatile, multi-stack developer with a strong foundation in Flutter, now delivering robust backend solutions using Spring Boot, .NET, and JavaScript (Cloud Functions). I focus on technical adaptability, Clean Architecture, and AI-integrated systems. Open to relocation.",
+  "professionalSummary": "Forward Deployed AI Engineer and co-founder of Agentech, with 5+ years shipping production software remotely for startups in the US, South Korea and the Middle East. I run client AI projects from the first meeting to production: scope the problem, build the system and own it once it is live. I build RAG systems and tool-calling AI agents on Java / Spring Boot, with Flutter on the client side. Open to relocation.",
   "about": [
-    "I started my professional journey in Civil Engineering, which built my foundation in analytical thinking and rapid problem-solving.",
-    "Transitioning into software engineering taught me to be a 'polyglot' developer—focusing on architectural patterns that apply across any language or framework.",
-    "With 5+ years of experience, I specialize in bridging the gap between mobile frontends and complex backends, delivering production apps used across multiple countries.",
-    "I thrive on technical variety: architecting clean mobile apps in Flutter, building enterprise service layers in Spring Boot and .NET, and deploying agile, cloud-native logic with JavaScript.",
-    "I am heavily focused on Generative AI, using tools like Spring AI to build intelligent, data-driven features into the product core while leveraging AI to accelerate my own engineering lifecycle.",
-    "Having served as a Tech Lead, I am an ownership-driven teammate who manages feature delivery end-to-end. I am highly adaptable and open to relocation for the right opportunity."
+    "I started in Civil Engineering, which gave me my habit of analysing a problem before building anything. I taught myself software and moved from mobile apps to backends to production AI systems.",
+    "Today I co-run Agentech, an AI software company. I work directly with clients from the first call to go-live: I scope what they need, build it, and stay responsible for it in production.",
+    "Our own product, Agentech Assistant, is a live multi-tenant RAG platform. Its tool-calling AI agent answers customers from the business's own documents, searches the product catalogue, sends product photos, captures leads, takes orders and hands the conversation to a person when needed.",
+    "For clients I have led NovaMind, an AI mentor platform, from scoping to beta, and built GuruHub, a learning platform that protects paid course video.",
+    "My stack is Java 21 and Spring Boot with Spring AI, PostgreSQL and Docker on the backend, and Flutter for mobile. I care about measured results: cost per AI reply, response time, and evaluations that pass before anything ships.",
+    "I have worked remotely with teams in the US, South Korea, Iraq and the Gulf, and I am open to relocation for the right role."
   ],
   "email": "mhmdfathy96@gmail.com",
   "agency": "https://agentech.tech",

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Software engineer with 5+ years building mobile apps, web platforms and the backends behind them. Products running in 10 markets across four continents. Flutter, Spring Boot, .NET, Next.js, and AI integration.",
+    "Forward Deployed AI Engineer and co-founder of Agentech. 5+ years building AI systems, mobile apps and the backends behind them, with products running in 10 markets across four continents. Java / Spring Boot, Spring AI, RAG, Flutter, Next.js.",
   alternates: { canonical: "/about" },
 };
 
