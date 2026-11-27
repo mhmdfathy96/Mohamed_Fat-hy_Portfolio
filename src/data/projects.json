@@ -65,7 +65,7 @@
         "Production"
       ],
       "shortDescription": "GuruHub is a full-stack Learning Management System (LMS) with backend services, an admin dashboard, and a mobile application.",
-      "fullDescription": "Designed and implemented GuruHub, a full-stack educational platform including backend services, an admin dashboard, and a mobile application. Built backend services using cutting-edge Spring Boot 4.0.1 + PostgreSQL, exposing 168 secure REST APIs. Developed a Flutter mobile application and a web dashboard for administration and analytics. Implemented enterprise-grade mobile security, single-device session enforcement, and role-based access control. Deployed using Docker and CI/CD pipelines.\n\nNote: GuruHub is currently in an internal testing phase. Please get in touch to be invited to the staging environment.",
+      "fullDescription": "Designed and implemented GuruHub, a full-stack educational platform including backend services, an admin dashboard, and a mobile application. Built backend services using cutting-edge Spring Boot 4.0.1 + PostgreSQL, exposing 168 secure REST APIs. Developed a Flutter mobile application and a web dashboard for administration and analytics. Implemented enterprise-grade mobile security, single-device session enforcement, and role-based access control. Deployed using Docker and CI/CD pipelines.",
       "platforms": [
         "Web",
         "iOS",
@@ -135,7 +135,7 @@
         "Admin, Agency & Instructor analytics dashboards with student management",
         "In-app direct messaging between instructors and students",
         "Free course previews before enrollment",
-        "Enterprise-grade mobile security with single-device enforcement",
+        "Protected paid video: app attestation, encrypted offline playback, and one device per student",
         "i18n bilingual support (English + Arabic with RTL layouts)",
         "Modular Monolith Backend exposing 168 secure API Endpoints"
       ],
@@ -144,7 +144,8 @@
         "website": "https://guruhub.app/",
         "android": "https://play.google.com/store/apps/details?id=app.guruhub",
         "huawei": "https://appgallery.huawei.com/#/app/C117090393",
-        "ios": "https://apps.apple.com/app/id6784271131"
+        "ios": "https://apps.apple.com/app/id6784271131",
+        "agentech": "https://agentech.tech"
       },
       "seo": {
         "title": "GuruHub | Educational / LMS Platform",
@@ -164,11 +165,11 @@
         "Chat Widget"
       ],
       "metric": {
-        "value": "4",
+        "value": "5",
         "label": "Channels, One Inbox"
       },
       "coverImage": "/projects/agentech.webp",
-      "tagline": "Custom AI Chatbot as a Service — your data, answered with citations.",
+      "tagline": "An AI assistant that answers your customers, shows them your products and takes their orders — using your own information.",
       "heroImage": "/projects/agentech/hero.webp",
       "gallery": [
         {
@@ -214,7 +215,7 @@
       ],
       "results": [
         {
-          "value": "4",
+          "value": "5",
           "label": "Channels on one assistant"
         },
         {
@@ -226,19 +227,19 @@
           "label": "Source types ingested"
         },
         {
-          "value": "100%",
-          "label": "Conversations in one inbox"
+          "value": "13",
+          "label": "Things the assistant can do in a chat"
         }
       ],
       "environments": [
         "Production"
       ],
-      "shortDescription": "A production-grade, multi-tenant Retrieval-Augmented Generation (RAG) platform: a 'Custom AI Chatbot as a Service' that lets businesses build AI assistants trained strictly on their own data.",
+      "shortDescription": "An AI assistant a business adds to its website and social pages. It answers customers from the business's own information, finds products, sends their photos, saves contact details, takes orders, and passes the chat to a person when needed. In industry terms: a multi-tenant RAG platform with a tool-calling AI agent.",
       "fullDescription": "Designed and built Agentech Assistant, a production-grade multi-tenant RAG platform that lets any business deploy an AI assistant grounded strictly in its own proprietary data. Clients upload documents (PDF, Word, PowerPoint, CSV, Excel, JSON), live URLs, images, or audio through a private dashboard; the platform automatically extracts, chunks, embeds, and vectorizes the content, then serves answers with citations via an embeddable chat widget or per-tenant API keys.\n\nThe backend is a Spring Boot 4.0 + Spring Modulith modular monolith with an async Postgres-backed ingestion queue and streaming chat. Strict tenant isolation is enforced in layers: application-level tenant/account context, PostgreSQL Row-Level Security on every tenant- and account-scoped table, and vector-level isolation in Qdrant via payload filtering — so one client's data can never leak into another's. A prepaid, token-metered billing model (message credits billed per token under the hood) protects margin while keeping usage simple for customers.",
       "platforms": [
         "Web"
       ],
-      "role": "Full-Stack Software Engineer",
+      "role": "Co-founder & Forward Deployed AI Engineer",
       "responsibilities": [
         "Architected and built a multi-tenant RAG platform end-to-end (backend, dashboard, and embeddable widget)",
         "Built a Spring Boot 4.0 modular monolith using Spring Modulith with per-module domain/persistence/application/web/api/mapper layering over a shared kernel",
@@ -258,7 +259,8 @@
         "Built lead capture as a model tool call, split it out of the Inbox into its own page, and wired owner notifications over Telegram",
         "Built the product catalog so the assistant can send real listing photos as outbound media",
         "Added whole-site crawling to ingestion, alongside single-URL re-fetching",
-        "Switched API keys to stored publishable keys with an origin allowlist, replacing show-once secrets that made rotation take the widget down"
+        "Switched API keys to stored publishable keys with an origin allowlist, replacing show-once secrets that made rotation take the widget down",
+        "Built the tool-calling agent: 13 tools the model can call mid-conversation — catalogue search (up to 3 search rounds per reply), product photos, lead capture, order placement, buttons, links, and hand-off to a human"
       ],
       "techStack": [
         "Java 21",
@@ -302,8 +304,8 @@
         },
         {
           "problem": "Protecting margin on a variable OpenAI cost base without confusing customers.",
-          "solution": "Prepaid message-credit model shown per message but billed per token internally (1 credit = 3,500 tokens), with a deliberately tight free tier and hard caps on image/audio ingestion.",
-          "result": "Predictable, abuse-resistant pricing (~3–5x cost) with simple per-message UX."
+          "solution": "Prepaid message-credit model shown per message but billed per token internally, with a deliberately tight free tier and hard caps on image/audio ingestion.",
+          "result": "Predictable, abuse-resistant pricing with simple per-message UX."
         },
         {
           "problem": "Resolving the correct tenant on unauthenticated inbound social webhooks before RLS context exists.",
@@ -317,13 +319,18 @@
         }
       ],
       "features": [
+        "An assistant that acts, not only answers: 13 things it can do by itself during a chat — search products, send photos, save a lead, place an order, offer buttons and links, or call in a person",
         "Zero-coding setup: upload data and get a ready AI assistant in minutes",
         "Omnichannel ingestion: PDF, Word, PowerPoint, TXT, CSV, Excel, JSON, live URLs, whole-site crawl, product listings, images, and audio",
         "Retrieval-Augmented answers with citations to reduce hallucination",
-        "Multi-channel deployment: embeddable web widget, per-tenant publishable keys, plus Facebook Messenger, Instagram, and Telegram via a shared adapter (WhatsApp built, pending Meta App Review)",
+        "Multi-channel deployment: embeddable web widget, per-tenant publishable keys, plus WhatsApp on the business's own number, Facebook Messenger, Instagram, and Telegram via a shared adapter",
+        "Replies to comments on the business's Facebook and Instagram posts, publicly or privately in DMs",
+        "WhatsApp campaigns to a customer list, with delivered and read tracking",
+        "Arabic and English dashboard that installs on a phone like an app and notifies the owner of new messages",
         "One inbox for every conversation on every channel, with human takeover, manual replies, and automatic hand-back",
         "Automatic lead capture: the assistant collects contact details when it spots buying intent and pings the owner on Telegram",
-        "Product catalog: the assistant sends the real listing photos when a customer asks to see something",
+        "Product catalog: the assistant searches your products to find what the customer means — trying again, up to 3 times per reply, if the first search misses — and sends the real listing photos",
+        "Takes orders inside the chat, so a customer can buy without leaving the conversation",
         "Inbound media understanding: customer photos are described and voice notes transcribed, so an image is never met with silence",
         "Customizable per-tenant assistant persona and conversation opener",
         "Strict multi-tenant isolation (PostgreSQL RLS + Qdrant vector isolation)",
@@ -334,11 +341,12 @@
       ],
       "links": {
         "dashboard": "https://admin.assistant.agentech.tech",
-        "website": "https://assistant.agentech.tech"
+        "website": "https://assistant.agentech.tech",
+        "agentech": "https://agentech.tech"
       },
       "seo": {
         "title": "Agentech Assistant | Multi-Tenant RAG / AI Chatbot Platform",
-        "description": "Agentech Assistant is a production-grade multi-tenant RAG platform (AI Chatbot as a Service) built with Spring Boot 4.0, Spring Modulith, PostgreSQL RLS, Qdrant, and Next.js, letting businesses deploy AI assistants trained on their own data."
+        "description": "Agentech Assistant is a production-grade multi-tenant RAG platform (AI Chatbot as a Service) built with Spring Boot 4.0, Spring Modulith, PostgreSQL RLS, Qdrant, and Next.js, with a tool-calling AI agent that searches products, captures leads and takes orders, letting businesses deploy AI assistants trained on their own data."
       }
     },
     "3arabawy": {
@@ -945,7 +953,8 @@
         "Full-stack custom backend integration"
       ],
       "links": {
-        "android": "https://play.google.com/store/apps/details?id=com.MindToCode.installment_project"
+        "android": "https://play.google.com/store/apps/details?id=com.MindToCode.installment_project",
+        "agentech": "https://agentech.tech"
       },
       "seo": {
         "title": "Installment App | Business Payment Utility",

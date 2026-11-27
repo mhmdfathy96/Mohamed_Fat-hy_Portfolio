@@ -23,6 +23,16 @@
       "result": "Reduced RAM usage by ~98% (from 500MB to <5MB for 10 images), eliminated OOM crashes, and restored a stable 120 FPS by moving processing to native C++/Objective-C sub-workers."
     },
     {
+      "id": "tool-calling-agent",
+      "featured": true,
+      "title": "An Assistant That Acts, Not Only Answers",
+      "context": "Agentech Assistant",
+      "slug": "agentech-assistant-rag-platform",
+      "problem": "A chatbot that only answers questions stops exactly when a customer is ready to buy: it cannot look up the product, show it, or take the order, so the sale waits for a person.",
+      "solution": "Gave the model 13 tools it can call during a conversation: catalogue search with up to 3 search rounds per reply, so a miss is retried with different words, plus product photos, lead capture, order placement, buttons, links and hand-off to a human.",
+      "result": "One conversation can go from first question to a placed order without a person stepping in, and the assistant hands over when it should."
+    },
+    {
       "id": "grounded-citations",
       "featured": true,
       "title": "Grounded Answers with Citations",
@@ -30,7 +40,7 @@
       "slug": "agentech-assistant-rag-platform",
       "problem": "A general-purpose language model answers support questions confidently from its training data, inventing pricing, policy and product details that were never in the client's documents. For a customer-facing support bot, a fluent wrong answer is worse than no bot at all, and there is no way for the customer to tell the difference.",
       "solution": "Constrained generation to retrieval over the tenant's own uploaded content only — PDF, Word, PowerPoint, CSV, Excel, JSON, live URLs, images and audio — automatically extracted, chunked, embedded and vectorized through an async ingestion queue, with every answer streamed back attached to the source passage it came from.",
-      "result": "80% of tier-1 support tickets deflected, answered 24/7 across 6+ ingested source types, with 100% of replies carrying a citation the customer can open and check."
+      "result": "Answers 24/7 from 8 kinds of source content, with every reply tied to the passage it came from, and an honest \"I don't know\" instead of a made-up answer."
     },
     {
       "id": "quiz-randomization",

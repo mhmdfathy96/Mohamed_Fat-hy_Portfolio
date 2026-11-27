@@ -10,7 +10,7 @@ import highlightsData from "@/data/highlights.json";
 import testimonialsData from "@/data/testimonials.json";
 import PackagesSection from "@/components/PackagesSection";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Testimonial } from "@/types";
 import { trackLinkClick } from "@/lib/analytics";
 
@@ -48,6 +48,10 @@ export default function Home() {
 
   const handleBookCallClick = () => {
     trackLinkClick("Book a free call", "/contact#book", "home_final_cta");
+  };
+
+  const handleAgentechClick = () => {
+    trackLinkClick("Visit agentech.tech", "https://agentech.tech", "home_agentech");
   };
 
   const handleViewAllHighlightsClick = () => {
@@ -113,6 +117,50 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/*
+        Agentech. The company he co-founded in January 2026 — bigger projects
+        run through it. Plain language: this is still the client-facing page
+        (docs/05), so it says what Agentech does for a client, not titles.
+      */}
+      <section className={`${SECTION.minor} bg-blue-50 border-y border-blue-100`}>
+        <Reveal className="max-w-5xl mx-auto px-6 grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center">
+          <div>
+            <div className={EYEBROW}>My company</div>
+            <h2 className="text-3xl font-bold mt-3">
+              Agentech: when the project needs a team
+            </h2>
+            <p className="text-slate-600 mt-4 leading-relaxed max-w-2xl">
+              I co-founded Agentech, an AI company, in January 2026. Bigger
+              projects run through it: the same way of working, with a team
+              behind it. Its own product, Agentech Assistant, answers a
+              business&apos;s customers, shows them products and takes their
+              orders.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row md:flex-col gap-3">
+            <a
+              href="https://agentech.tech"
+              target="_blank"
+              rel="noopener"
+              onClick={handleAgentechClick}
+              className="group inline-flex items-center justify-center gap-2 px-6 py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors press"
+            >
+              Visit agentech.tech
+              <ArrowUpRight
+                aria-hidden="true"
+                className="w-4 h-4 transition-transform duration-150 ease-[var(--ease-enter)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+            </a>
+            <Link
+              href="/projects/agentech-assistant-rag-platform"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-blue-200 bg-white text-blue-800 rounded-lg font-semibold hover:border-blue-300 transition-colors press"
+            >
+              See Agentech Assistant
+            </Link>
+          </div>
+        </Reveal>
       </section>
 
       <PackagesSection onCtaClick={handlePackagesCtaClick} />
@@ -187,7 +235,7 @@ export default function Home() {
             Tell me what you want to build.
           </h2>
           <p className="text-lg text-slate-600 mb-10 leading-relaxed">
-            A free 20-minute call. Describe the idea in your own words — you
+            A free 30-minute call. Describe the idea in your own words — you
             leave with a clear next step, whether or not we work together.
           </p>
           <Link

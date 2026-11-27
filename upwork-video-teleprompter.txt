@@ -1,0 +1,13 @@
+Hi, I'm Mohamed. I'm a software engineer based in Cairo. I've been building products for over five years — and for the last few, AI has been the part I can't stop thinking about.
+
+Let me give you one example. Picture a support inbox that never sleeps. I built an assistant that answers only from a company's own documents — every reply carries a citation you can open and check. It runs on their website, WhatsApp, Instagram and Messenger, all in one inbox, and a human can take over at any moment.
+
+And right now I'm building an AI mentor platform for a client — it remembers each user, and it answers from the client's own knowledge, with safety built in.
+
+Here's what most people miss: you don't need to start from scratch. Most of my work is adding AI to software you already have.
+
+Most AI projects stop at the demo. Mine don't. I build the whole product around the model — backend, dashboard, all of it — and I own delivery end to end. Nothing falls through the cracks.
+
+My clients come back. I've held Upwork's Top Rated badge — and I'll earn it again very soon. (wink) A hundred percent job success, and every client relationship I've had has run past three months. My work runs in ten markets, across four continents.
+
+Your code and your IP are yours from day one. So if you're wondering what AI could actually do for your business — book a consultation with me. We'll look at your product together, and I'll tell you honestly where AI will pay off — and where it won't.

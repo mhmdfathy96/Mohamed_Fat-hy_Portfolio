@@ -43,8 +43,17 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
       )}
       <div className="p-6">
-        <div className="text-xs font-semibold text-blue-600 mb-2 uppercase tracking-wide">
-          {project.type}
+        <div className="flex flex-wrap items-center gap-2 mb-2">
+          <span className="text-xs font-semibold text-blue-600 uppercase tracking-wide">
+            {project.type}
+          </span>
+          {/* Not a link: the whole card is already one. The case study page
+              carries the real agentech.tech link. */}
+          {project.links?.agentech && (
+            <span className="text-[11px] font-medium text-blue-800 bg-blue-50 ring-1 ring-blue-100 px-2 py-0.5 rounded-full">
+              Built by Agentech
+            </span>
+          )}
         </div>
         <h3 className="text-xl font-bold group-hover:text-blue-600 transition-colors">
           {project.name}

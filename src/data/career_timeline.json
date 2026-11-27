@@ -1,13 +1,29 @@
 {
   "entries": [
     {
+      "title": "Forward Deployed AI Engineer & Co-founder",
+      "company": "Agentech",
+      "industry": "AI Software",
+      "location": "Egypt (Remote)",
+      "type": "job",
+      "start": "Jan 2026",
+      "end": "Present",
+      "description": "Co-founded Agentech and run client AI projects from the first meeting to production. Built and now run Agentech Assistant, a live multi-tenant RAG SaaS whose tool-calling AI agent answers customers, shows products, captures leads and takes orders.",
+      "highlights": [
+        "Agentech Assistant live in production at about $0.0024 per AI reply",
+        "Tool-calling agent with 13 tools: catalogue search (up to 3 rounds per reply), product photos, lead capture, orders and hand-over to a human",
+        "Led delivery of NovaMind, an AI mentor platform for a client, from scoping to beta; cut AI cost per message by 44% on staging",
+        "Built GuruHub, a learning platform with protected paid video: app attestation, encrypted offline playback, one device per student"
+      ]
+    },
+    {
       "title": "Software Engineer",
       "company": "3arabawy",
       "industry": "Automotive E-commerce",
       "location": "USA (Remote)",
-      "type": "job",
+      "type": "contract",
       "start": "Dec 2024",
-      "end": "Present",
+      "end": "May 2026",
       "description": "Led high-impact architectural refactors including a native image compression system that reduced RAM usage by ~98% and a transition to modular, event-driven Flutter architecture, ensuring stable 120 FPS performance on low-end hardware.",
       "highlights": [
         "Refactored image compression and networking to use native file streams, reducing RAM usage by ~98% and eliminating OOM crashes",

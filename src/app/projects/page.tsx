@@ -7,11 +7,12 @@ import { Metadata } from "next";
 export const metadata: Metadata = {
   title: "All Projects",
   description:
-    "A comprehensive list of software engineering projects including mobile apps and backend systems.",
+    "Eight documented case studies: AI platforms, mobile apps and the backends behind them.",
+  alternates: { canonical: "/projects" },
 };
 
 const stats = [
-  { value: "8+", label: "Projects Delivered" },
+  { value: "15+", label: "Projects Delivered" },
   { value: "70K+", label: "App Downloads" },
   { value: "7", label: "Industries" },
 ];
@@ -27,20 +28,32 @@ export default function ProjectsPage() {
       />
       <div className="max-w-5xl mx-auto px-6">
         <Reveal className="mb-12">
-          <div className="text-xs font-semibold text-blue-600 mb-3 uppercase tracking-[0.2em]">
+          <div className="enter text-xs font-semibold text-blue-600 mb-3 uppercase tracking-[0.2em]">
             Case Studies
           </div>
-          <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          <h1
+            className="enter text-4xl md:text-5xl font-bold tracking-tight mb-4"
+            style={{ "--enter-delay": "80ms" } as React.CSSProperties}
+          >
             All Projects
           </h1>
-          <p className="text-xl text-gray-600 max-w-2xl">
-            Production apps shipped across mobile and backend — explore the
+          <p
+            className="enter text-xl text-gray-600 max-w-2xl"
+            style={{ "--enter-delay": "160ms" } as React.CSSProperties}
+          >
+            Production apps shipped across mobile, backend and AI — explore the
             work behind the numbers.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-10">
-            {stats.map((stat) => (
-              <div key={stat.label}>
+            {stats.map((stat, index) => (
+              <div
+                key={stat.label}
+                className="enter-pop"
+                style={
+                  { "--enter-delay": `${280 + index * 90}ms` } as React.CSSProperties
+                }
+              >
                 <div className="text-3xl font-bold text-blue-600">
                   {stat.value}
                 </div>
