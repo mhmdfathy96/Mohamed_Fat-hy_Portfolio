@@ -99,7 +99,7 @@ export default async function OpenGraphImage() {
               lineHeight: 1.35,
               // Tuned to break as "…and the systems / that run them." rather
               // than orphaning "them." on its own line.
-              maxWidth: 470,
+              maxWidth: 600,
             }}
           >
             {profile.hero.headline}
@@ -123,13 +123,16 @@ export default async function OpenGraphImage() {
 
           <div
             style={{
+              display: "flex",
               fontSize: 24,
               fontWeight: 700,
               color: ACCENT,
               marginTop: 30,
             }}
           >
-            fat-hy.com
+            <span>fat-hy.com</span>
+            <span style={{ color: "#cbd5e1", padding: "0 12px" }}>·</span>
+            <span>agentech.tech</span>
           </div>
         </div>
 

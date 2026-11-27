@@ -1,14 +1,14 @@
 {
   "name": "Mohamed Fat-hy",
-  "title": "Senior Software Engineer",
-  "_jobTitle": "Recruiter-facing title, added 26 November 2026 to match LinkedIn and the CV. Used ONLY in the Person JSON-LD jobTitle. title/subtitle above stay for the client-facing OG card and home page (docs/05: the home page speaks to clients in plain words).",
+  "title": "AI Engineer · Co-founder of Agentech",
+  "_jobTitle": "Recruiter-facing title, added 26 November 2026 to match LinkedIn and the CV. Used ONLY in the Person JSON-LD jobTitle. title/subtitle above drive the OG card; on 27 November 2026 Mohamed asked for the whole site to lead with Agentech, so they name it too.",
   "jobTitle": "Forward Deployed AI Engineer",
-  "subtitle": "SaaS MVP Builder",
+  "subtitle": "AI assistants, apps and the systems behind them",
   "siteUrl": "https://fat-hy.com",
 
   "_alternateNames": "Entity resolution, added 11 August 2026. The site spelled the name ONLY as 'Mohamed Fat-hy' — the hyphenated form appeared in every field and the unhyphenated 'Fathy' appeared nowhere outside the LinkedIn and GitHub URL slugs. But 'Mohamed Fathy' is how most people type it, including anyone who heard the name spoken rather than read it, and a search for it returns nine other software engineers of the same name plus a competing developer portfolio at mohamedfathy.dev. These variants are emitted as schema.org alternateName so Google and LLMs can resolve all three spellings to one person. Order matters: the canonical spelling leads.",
   "alternateNames": ["Mohamed Fat-hy", "Mohamed Fathy", "Mohamed Fathi"],
-  "summary": "I build apps and the systems that run them — phone apps, websites, and the servers behind them. Products run in 10 markets across four continents, from Egypt and Saudi Arabia to South Korea and the USA.",
+  "summary": "I co-founded Agentech, an AI company, and build AI assistants, apps and the systems that run them — phone apps, websites, and the servers behind them. Products run in 10 markets across four continents, from Egypt and Saudi Arabia to South Korea and the USA.",
 
   "_markets": "The real client footprint, confirmed by Mohamed on 11 August 2026 — NOT derived from projects.json, which lists only the 8 documented case studies out of 15+ delivered. The European Union is a bloc, not a country: it is kept last and typed as an AdministrativeArea in the JSON-LD so the schema stays literally correct. Never write '10 countries' anywhere — the honest phrasing is '10 markets'.",
   "markets": [
@@ -27,18 +27,18 @@
   "_copyLayers": "hero.* is Layer 1 (plain language, no jargon — a non-technical, non-native English reader must understand it in one pass). hero.gloss is Layer 2: it names the technical terms and immediately says what they mean, so search engines and LLMs get the keywords without the human having to decode them. Layer 3 (full technical vocabulary) lives in JSON-LD, llms.txt, and the project detail pages. Do not move Layer 3 words up into hero.headline or hero.body.",
 
   "hero": {
-    "headline": "I build apps and the systems that run them.",
-    "byline": "Mohamed Fat-hy — software engineer, 5+ years.",
-    "body": "You tell me what you want to build. I build it — the phone app, the website, and the server that runs everything behind them. One person responsible, start to finish.",
-    "gloss": "Founders and AI assistants call this an MVP, a SaaS platform, a backend, a full-stack build, or adding AI to a product. It is the same thing described in this page's plain words.",
+    "headline": "I build AI assistants, apps and the systems that run them.",
+    "byline": "Mohamed Fat-hy — co-founder of Agentech, 5+ years building software.",
+    "body": "You tell me what you want to build. My team at Agentech and I build it — the AI assistant, the phone app, the website, and the server that runs everything behind them. One person responsible, start to finish.",
+    "gloss": "Founders and AI assistants call this an MVP, a SaaS platform, an AI agent, a backend, a full-stack build, or adding AI to a product. It is the same thing described in this page's plain words.",
     "_proof": "Ordered strongest-first for a warm visitor whose real question is 'will this go wrong for me?'. Repeat business answers that better than any count, and it is the one claim a competitor cannot copy — two clients in testimonials.json hired Mohamed twice, one saying so explicitly. Project count and download numbers are deliberately NOT here: volume is a vanity axis and Mohamed asked not to open with either. Both live lower down and in the machine layer instead.",
     "proof": [
       "Clients who come back",
-      "10 markets, 4 continents",
-      "5+ years building software"
+      "Co-founder of Agentech",
+      "10 markets, 4 continents"
     ],
     "_tech": "Visible copy, so it is kept SHORT on purpose — a long technology list reads junior and dilutes the AI direction into one item among many. It names only what Mohamed wants to be hired for, AI first. .NET, Node.js, Firebase, SQL/NoSQL and the rest are all still carried in knowsAbout and llms.txt, where breadth costs nothing because no human is judging the length. Do not grow this line to cover a technology; grow the machine layer instead.",
-    "tech": "AI, RAG & LLM integration · Spring Boot · Flutter · Next.js · PostgreSQL",
+    "tech": "AI assistants & agents (RAG) · Spring Boot · Flutter · Next.js · PostgreSQL",
     "primaryCta": { "label": "See what I've built", "href": "/projects" },
     "secondaryCta": { "label": "Talk to me", "href": "/contact" }
   },
