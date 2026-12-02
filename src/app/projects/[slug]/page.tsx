@@ -199,7 +199,10 @@ export default async function ProjectPage({
                 <h2 className="text-2xl font-bold mb-6">
                   Technical Challenges
                 </h2>
-                <div className="grid gap-6">
+                {/* grid-cols-1 (minmax(0,1fr)): with an auto track a long
+                    unbroken identifier in a challenge pushed the card past a
+                    390px screen and the page scrolled sideways. */}
+                <div className="grid grid-cols-1 gap-6">
                   {project.technicalChallenges.map((challenge, index) => (
                     <div
                       key={index}

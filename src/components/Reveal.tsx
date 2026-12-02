@@ -42,12 +42,15 @@ export default function Reveal({
     const el = ref.current;
     if (!el) return;
 
-    // No IntersectionObserver, or the visitor asked for less motion: show it
-    // and never animate. The CSS guard covers the same case for the paint,
-    // this covers the observer we would otherwise leave running.
+    // No IntersectionObserver, the visitor asked for less motion, or a
+    // headless browser (crawler, screenshot, link preview) that will never
+    // scroll: show it and never animate. The CSS guard covers reduced motion
+    // for the paint, this covers the observer we would otherwise leave running.
     if (
       typeof IntersectionObserver === "undefined" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      navigator.webdriver ||
+      /HeadlessChrome/.test(navigator.userAgent)
     ) {
       el.dataset.reveal = "instant";
       return;
