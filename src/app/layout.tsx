@@ -13,7 +13,7 @@ import AgentechAnalytics from "@/components/AgentechAnalytics";
 import {
   personSchema,
   serviceSchema,
-  faqSchema,
+  agentechSchema,
 } from "@/lib/structuredData";
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,19 +25,26 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+/*
+ * Search snippet, ~160 characters. profile.summary is longer and stays the
+ * JSON-LD description, where length is not cut off.
+ */
+const DESCRIPTION =
+  "Co-founder of Agentech, an AI company. I build AI assistants, apps and the systems that run them: phone apps, websites and servers, for clients in 10 markets.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title: {
     template: `%s | ${profile.name}`,
     default: `${profile.name} — AI assistants, apps and the systems behind them · Co-founder of Agentech`,
   },
-  description: profile.summary,
+  description: DESCRIPTION,
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: profile.name,
     title: `${profile.name} — AI assistants, apps and the systems behind them · Co-founder of Agentech`,
-    description: profile.summary,
+    description: DESCRIPTION,
     url: profile.siteUrl,
     locale: "en_US",
     // Image comes from src/app/opengraph-image.tsx via the file convention —
@@ -47,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: `${profile.name} — AI assistants, apps and the systems behind them · Co-founder of Agentech`,
-    description: profile.summary,
+    description: DESCRIPTION,
   },
   robots: { index: true, follow: true },
 };
@@ -58,8 +65,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    // suppressHydrationWarning: the inline script below may set data-headless
+    // on <html> before React hydrates.
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
+        {/*
+          Headless browsers (crawlers, screenshot and link-preview services)
+          capture the page right after load, mid-way through the hero's
+          load entrance, so they saw a faded headline and an empty hero.
+          Flag them before first paint; globals.css then skips the entrance.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(navigator.webdriver||/HeadlessChrome/.test(navigator.userAgent))document.documentElement.dataset.headless='';",
+          }}
+        />
         {/*
           Layer 3: the technical vocabulary lives here, not in the visible
           copy. This is what an AI assistant reads when a prospect asks it
@@ -71,7 +92,7 @@ export default function RootLayout({
             __html: JSON.stringify([
               personSchema(),
               serviceSchema(),
-              faqSchema(),
+              agentechSchema(),
             ]),
           }}
         />

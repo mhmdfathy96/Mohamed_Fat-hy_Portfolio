@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { faqSchema } from "@/lib/structuredData";
 
 /*
  * page.tsx is a client component, so it cannot export metadata itself. This
@@ -9,17 +11,27 @@ import type { Metadata } from "next";
  * Register is Layer 2: plain enough for a non-technical reader, but naming
  * the industry terms (MVP, audit, scaling) that a search or an LLM matches on.
  */
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Services & Packages",
   description:
-    "What I build and how working together goes: a paid Scoping Week, a first working version (MVP) in 6–8 weeks, fixing or finishing an existing project, and scaling work. Milestone-based pricing, code and IP yours from day one.",
-  alternates: { canonical: "/services" },
-};
+    "A paid Scoping Week, a first working version (MVP) in 6–8 weeks, fixing or finishing an existing project, and scaling. Priced per stage; code and IP yours from day one.",
+  path: "/services",
+});
 
 export default function ServicesLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  /* FAQPage lives here, not in the root layout: the questions are shown on
+   * this page only, and the schema must match what the page displays. */
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema()) }}
+      />
+      {children}
+    </>
+  );
 }

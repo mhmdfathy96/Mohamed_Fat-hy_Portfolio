@@ -2,13 +2,14 @@ import TechnicalHighlightCard from "@/components/TechnicalHighlightCard";
 import Reveal from "@/components/Reveal";
 import highlightsData from "@/data/highlights.json";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Technical Highlights",
   description:
-    "Key technical challenges I've encountered and the solutions I implemented across mobile and backend systems.",
-  alternates: { canonical: "/highlights" },
-};
+    "Key technical challenges I've met across AI, mobile and backend systems, and how I solved each one, with the fix and the measured result.",
+  path: "/highlights",
+});
 
 export default function HighlightsPage() {
   return (
