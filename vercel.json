@@ -10,16 +10,6 @@
       "source": "/bwm",
       "destination": "/services",
       "permanent": true
-    },
-    {
-      "source": "/build-with-me",
-      "destination": "/services",
-      "permanent": true
-    },
-    {
-      "source": "/bwm",
-      "destination": "/services",
-      "permanent": true
     }
   ],
   "headers": [
