@@ -1,9 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/build-with-me", "destination": "/services", "permanent": true },
+    { "source": "/bwm", "destination": "/services", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/opengraph-image",
-      "headers": [{ "key": "Content-Type", "value": "image/png" }]
+      "redirects": [
+    { "source": "/build-with-me", "destination": "/services", "permanent": true },
+    { "source": "/bwm", "destination": "/services", "permanent": true }
+  ],
+  "headers": [{ "key": "Content-Type", "value": "image/png" }]
     }
   ]
 }

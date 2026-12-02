@@ -55,6 +55,10 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
+  /* Long unbroken tokens in case-study copy ("domain/persistence/application/
+   * web/api/mapper") pushed /projects/agentech-assistant-rag-platform past a
+   * 390px screen. Wrap them instead of scrolling the page sideways. */
+  overflow-wrap: break-word;
 }
 
 /* ---------------------------------------------------------------------------
@@ -214,6 +218,20 @@ body {
     opacity: 0;
     scale: 0.75;
   }
+}
+
+/* Headless browsers get the finished page: no load entrance, no reveal.
+ * The flag is set by the inline script in layout.tsx. */
+[data-headless] .enter,
+[data-headless] .enter-scale,
+[data-headless] .enter-pop,
+[data-headless] [data-reveal],
+[data-headless] [data-reveal-item] {
+  opacity: 1 !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  transition: none !important;
 }
 
 /* ---------------------------------------------------------------------------

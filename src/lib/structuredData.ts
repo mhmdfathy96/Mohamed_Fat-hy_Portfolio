@@ -1,6 +1,5 @@
 import profile from "@/data/profile.json";
 import faqData from "@/data/faq.json";
-import packages from "@/data/packages.json";
 
 /*
  * Layer 3 of the copy strategy — the machine layer.
@@ -16,6 +15,19 @@ import packages from "@/data/packages.json";
  */
 
 const SITE = profile.siteUrl;
+
+/*
+ * Agentech, the company Mohamed co-founded with Anas Elawdy. Shared with
+ * /llms.txt so the two machine-readable surfaces name the same founders.
+ */
+export const AGENTECH = {
+  name: "Agentech",
+  url: profile.agency,
+  founders: [
+    { name: profile.name, url: SITE },
+    { name: "Anas Elawdy", url: "https://anaselawdy.com" },
+  ],
+};
 
 /*
  * Every market Mohamed has actually delivered into — read from profile.markets,
@@ -132,9 +144,27 @@ export function personSchema() {
     knowsAbout,
     knowsLanguage: ["en", "ar"],
     sameAs: [profile.github, profile.linkedin, profile.upwork, profile.agency],
-    worksFor: [
-      { "@id": `${SITE}/#service` },
-      { "@type": "Organization", name: "Agentech", url: profile.agency },
+    worksFor: [{ "@id": `${SITE}/#service` }, { "@id": `${SITE}/#agentech` }],
+  };
+}
+
+/**
+ * Agentech as its own node, so the Person's worksFor resolves to a company
+ * with both founders, each a Person with their own site.
+ */
+export function agentechSchema() {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": `${SITE}/#agentech`,
+    name: AGENTECH.name,
+    url: AGENTECH.url,
+    foundingDate: "2026-01",
+    founder: [
+      { "@id": `${SITE}/#person` },
+      ...AGENTECH.founders
+        .filter((f) => f.url !== SITE)
+        .map((f) => ({ "@type": "Person", name: f.name, url: f.url })),
     ],
   };
 }
@@ -170,32 +200,10 @@ export function serviceSchema() {
     areaServed,
     knowsLanguage: ["en", "ar"],
     knowsAbout,
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: packages.sectionTitle,
-      itemListElement: [
-        {
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: packages.firstStep.name,
-            description: packages.firstStep.plain,
-            alternateName: packages.firstStep.alsoCalled
-              .split(",")
-              .map((s) => s.trim()),
-          },
-        },
-        ...packages.packages.map((pkg) => ({
-          "@type": "Offer",
-          itemOffered: {
-            "@type": "Service",
-            name: pkg.name,
-            description: pkg.plain,
-            alternateName: pkg.alsoCalled.split(",").map((s) => s.trim()),
-          },
-        })),
-      ],
-    },
+    /*
+     * No OfferCatalog: the packages publish no prices (docs/05 §3), and the SEO
+     * checklist calls for an OfferCatalog only where prices are listed. The engagements are described in /llms.txt instead.
+     */
   };
 }
 

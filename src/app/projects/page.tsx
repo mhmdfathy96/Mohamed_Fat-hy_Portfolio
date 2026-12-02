@@ -3,13 +3,14 @@ import Reveal from "@/components/Reveal";
 import projectsData from "@/data/projects.json";
 import { Project } from "@/types";
 import { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "All Projects",
   description:
-    "Eight documented case studies: AI platforms, mobile apps and the backends behind them.",
-  alternates: { canonical: "/projects" },
-};
+    "Eight documented case studies: AI platforms, mobile apps and the backends behind them, built for clients in Egypt, Iraq, Kyrgyzstan, South Korea and the USA.",
+  path: "/projects",
+});
 
 const stats = [
   { value: "15+", label: "Projects Delivered" },
